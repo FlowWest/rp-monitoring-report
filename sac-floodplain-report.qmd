@@ -1,5 +1,5 @@
 ---
-title: "Sacramento Floodplain Monitoring Report: Rancho Caleta, Colusa Bend, R&J Ranch"
+title: "Sacramento River Floodplain Restoration Project Monitoring Report"
 format: html
 editor: visual
 execute:
@@ -7,6 +7,11 @@ execute:
   message: false
   warning: false # optional: also hides warnings
 ---
+
+# Pre-Project Fish Monitoring Surveys
+
+**Submitted to:** River Partners  
+**Prepared by:** Nicole Kwan, Catarina Pien (FlowWest)
 
 ```{r}
 library(tidyverse)
@@ -16,6 +21,7 @@ library(janitor)
 library(viridis)
 library(here)
 ```
+
 ## Executive Summary
 
 ## Background
@@ -30,6 +36,12 @@ library(here)
 
 Include photos and map here
 
+#### Rancho Caleta
+
+#### Colusa Bend
+
+#### R&J Ranch
+
 
 ### Monitoring Surveys
 
@@ -43,7 +55,7 @@ Surveys generally occurred from 7:00 or 8:00 until 15:00.
 
 - ARIS surveys were conducted using an ARIS XX ().
 
-#### Data Analysis
+### Data Analysis
 
 ## Results
 
@@ -63,6 +75,7 @@ temp_wlk <- read_csv(here("data-raw", "temp_wlk.csv"))
 daily_temp <- bind_rows(temp_rdb, temp_wlk) |> 
   mutate(temp_c = (temp-32) *5/9)
 turb_rdb <- read_csv(here("data-raw", "hourly_turb_rdb.csv"))
+turb_meridian <- read_csv(here("data-raw", "Turbidity_Meridian_Hydrolab1_2026_Clean.csv"))
 ```
 
 ```{r}
