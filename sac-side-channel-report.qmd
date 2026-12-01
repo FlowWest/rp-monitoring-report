@@ -1,5 +1,5 @@
 ---
-title: "Sacramento Side Channel Monitoring Report: Wilson Landing, Indian Fishery, Willow Bend"
+title: "Sacramento River Side Channel Restoration Monitoring Report"
 format: html
 editor: visual
 execute:
@@ -7,6 +7,11 @@ execute:
   message: false
   warning: false # optional: also hides warnings
 ---
+
+# Pre-Project Fish Monitoring Surveys
+
+**Submitted to:** River Partners  
+**Prepared by:** Nicole Kwan, Catarina Pien (FlowWest)
 
 ```{r}
 library(tidyverse)
@@ -31,21 +36,21 @@ library(here)
 
 Include photos and map here
 
-## Wilson Landing
-```{r}
+#### Wilson Landing
 
-```
+Description of the site and brief summary of planned restoration
 
-## Indian Fishery
+#### Indian Fishery
 
+Description of the site and brief summary of planned restoration
 
-## Willow Bend
+#### Willow Bend
 
-
+Description of the site and brief summary of planned restoration
 
 ### Monitoring Surveys
 
-Pre-restoration ARIS surveys occurred in April (Willow Bend) and May (Wilsons Landing).
+Pre-restoration ARIS surveys occurred in April 2026 (Willow Bend) and May (Wilsons Landing).
 
 ARIS Surveys were conducted: April 9, April 15, April 29 for Willow Bend; May 1, May 4, May 8 for Wilsons Landing
 
@@ -53,9 +58,9 @@ Surveys generally occurred from 7:00 or 8:00 until 15:00.
 
 #### ARIS Deployment
 
-- ARIS surveys were conducted using an ARIS XX ().
+ARIS surveys were conducted using an ARIS XX ().
 
-#### Data Analysis
+### Data Analysis
 
 ## Results
 
@@ -85,7 +90,6 @@ dates <- aris_data |>
   select(date, site, flow_cfs, temp_u, temp_d, turbidity)  |> 
   distinct() 
 ```
-
 
 #### Hydrologic Data (Flow)
 
@@ -232,36 +236,36 @@ Do I need to expand for total fish?
 
 ```{r fig.height = 6, fig.width = 8}
 #| label: fig-aris-fish-behavior
-#| fig-cap: "Fish Behavior Determined from ARIS"
+#| fig-cap: "Fish Behavior Determined from ARIS. Salmonid-sized fish are those that are <= 150mm"
 behavior <- aris_data |> 
-  select(site, date, obs_time, behavior, count) |> 
+  select(site, date, obs_time, behavior, count, size = size_estimate_in_50mm_increments_slot_sizes_if_between_50_100_then_recorded_as_50_if_between_100_150_then_recorded_as_100_etc) |> 
+  mutate(fish_type = if_else(size <=150, "salmonid-sized", "larger fish")) |> 
   uncount(weight = count,.remove = FALSE) |> 
   mutate(milling = if_else(grepl("milling", behavior),1, 0),
          schooling = if_else(grepl("schooling", behavior), 1, 0),
          directional = if_else(grepl("directional", behavior), 1, 0),
          meandering = if_else(grepl("meandering", behavior), 1, 0)
   ) |> 
-  select(site, date, obs_time, milling, schooling, directional, meandering) |> 
-  pivot_longer(cols = milling:meandering, names_to = "behavior", values_to = "behavior_count") |> 
-  group_by(date, site, behavior) |> 
-  summarize(total_count = sum(behavior_count)) |> 
-  ungroup()
+  select(site, date, obs_time, size, fish_type, milling, schooling, directional, meandering) |> 
+  pivot_longer(cols = milling:meandering, names_to = "behavior", values_to = "behavior_count")
+  
+behavior_all <- behavior |> 
+  group_by(date, site, fish_type) |> 
+  mutate(n = n()) |> 
+  group_by(date, site, fish_type, behavior, n) |> 
+  reframe(total_count = sum(behavior_count)) |> 
+  mutate(prop_count = total_count/n) |> 
+  mutate(fish_type = factor(fish_type, levels = c("salmonid-sized", "larger fish"))) 
 
-ggplot(behavior) + geom_col(aes(date, total_count, fill = behavior)) + facet_wrap(~site, nrow = 3) +
+behavior_salmonid <- behavior_all |> 
+  filter(fish_type == "salmonid") 
+
+ggplot(behavior_all) + 
+  geom_col(aes(date, total_count, fill = behavior)) + 
+  facet_grid(fish_type~site, scales = "free_y") +
   theme_bw()+
   theme(legend.position = "top")+
   scale_fill_viridis(discrete = TRUE)
-```
-
-```{r}
-#| label: fig-aris-fish-behavior-box
-#| fig-cap: "Fish Behavior Boxplot determined from ARIS"
-ggplot(behavior) + 
-  geom_boxplot(aes(site, total_count, fill = behavior), 
-               position = position_dodge()) +
-  scale_fill_viridis(discrete = TRUE)+
-  theme_bw()+
-  theme(legend.position = "top")
 ```
 
 #### Shoreline Utilization (Occupancy)
@@ -269,23 +273,44 @@ ggplot(behavior) +
 This will look like a boxplot of "fish seconds" per hour
 
 ```{r}
-
+util <- aris_data |> 
+  select(site, date, obs_time, hour, view_seconds = estimated_time_spent_in_view_seconds, count, size = size_estimate_in_50mm_increments_slot_sizes_if_between_50_100_then_recorded_as_50_if_between_100_150_then_recorded_as_100_etc) |> 
+  uncount(weight = count,.remove = TRUE) |> 
+  mutate(fish_type = if_else(size <=150, "salmonid-sized", "larger fish")) |> 
+  mutate(fish_type = factor(fish_type, levels = c("salmonid-sized", "larger fish")))
 ```
-
-Also a plot of fish group size by time in view
 
 ```{r}
+#| label: fig-aris-fish-occupancy-size
+#| fig-cap: "Time spent in camera view by Size Groups. Time measured in seconds, and sizes grouped by 50mm intervals. Dashed line indicates reasonable juvenile Chinook Salmon individuals based on size."
+
+ggplot(util) + 
+  geom_boxplot(aes(factor(size), view_seconds)) + 
+  geom_vline(xintercept = 3.5, linetype = "dashed", color = "magenta2")+
+  facet_wrap(~site, nrow = 2, scales = "free_y") +
+  labs(y = "Time in view (s)", x = "Size Group (mm)")+
+  theme_bw()
 
 ```
 
+Filter to salmonid sizes 
+```{r}
+#| label: fig-aris-fish-occupancy-time
+#| fig-cap: "Time spent in camera view by time of day. Time spent in view measured in seconds. Dashed line indicates reasonable juvenile Chinook Salmon individuals based on size. Salmonid-sized fish are those that are <= 150mm"
+
+ggplot(util) + 
+  geom_boxplot(aes(factor(hour), view_seconds)) + 
+  facet_grid(fish_type~site, scales = "free_y") +
+  labs(y = "Time in view (s)", x = "Hour of day")+
+  theme_bw()
+```
 
 ###  Potentially relate hydro/temp and daily passage data
 
-### Beach Seine
-
-We will not have this for the first report, right? 
-Could see if any relevant beach seine data available - not sure how far up Sac they go. 
-
 ## Discussion
+
+- hatchery release timing
+- timing of monitoring
+- sizing of fish
 
 ## References
