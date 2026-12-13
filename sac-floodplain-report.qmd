@@ -1,17 +1,18 @@
 ---
 title: "Sacramento River Floodplain Restoration Project Monitoring Report"
-format: html
+format: docx
 editor: visual
 execute:
   echo: false
   message: false
-  warning: false # optional: also hides warnings
+  warning: false 
 ---
 
 # Pre-Project Fish Monitoring Surveys
 
-**Submitted to:** River Partners  
-**Prepared by:** Nicole Kwan, Catarina Pien (FlowWest)
+**Submitted to:** River Partners\
+**Master Services Agreement Number:** MSA-SUBC-1292/ **Task Order** 0020229-SUBC-1292.02/03/04/05  
+**Prepared by:** FlowWest and FISHBIO
 
 ```{r}
 library(ggplot2)
@@ -33,25 +34,62 @@ source("functions.R")
 Include photos and map here
 
 #### Rancho Caleta
+```{r}
+#| label: fig-rancho
+#| fig-cap: "Location of ARIS monitoring at the Rancho Caleta Floodplain Restoration Site on April 8, 13, and 28, 2026. Note the different monitoring location during Event 2 as a result of access issues due to high discharge."
+#| fig-alt: "Rancho Caleta aerial view of monitoring location"
+#| out-width: "90%"
+#| fig-align: "center"
+
+knitr::include_graphics(here::here("images/rancho_caleta.png"))
+```
 
 #### Colusa Bend
 
 #### R&J Ranch
 
-
 ### Monitoring Surveys
 
-Pre-restoration ARIS surveys occurred in April (Rancho Caleta)
+Surveys at Rancho Caleta occurred on April 8, April 13, and April 28, 2026 between approximately 7:30 am to 3:30 pm. To the extent possible, survey dates were timed to coincide with increases in discharge to increase the chances of observing the downstream migration of juvenile Chinook salmon. The monitoring site was originally intended to occur at the downstream connection point or drain of the floodplain near the southwest corner of the restoration site. However, lack of floodplain inundation and access issues led to monitoring occurring along the river left side of the main channel just downstream of the connection point (@fig-rancho; 39.190853°, -121.981604°). Higher discharge during the second sampling event on April 13 resulted in an inability to access the original monitoring site, and monitoring was conducted approximately 60 meters downstream near the southern end of the floodplain (@fig-rancho; 39.190729°, -121.980775°). Monitoring was conducted at the original site during the third sampling event on April 28, 2026. 
 
-ARIS Surveys were conducted: April 8, April 13, April 28 for Rancho Caleta;
+Monitoring methods for Rancho Caleta are described in detail in the Sacramento River Floodplain Enhancement Salmon Monitoring Plans. Briefly, an Adaptive Resolution Imaging Sonar (ARIS) camera was used to monitor fish presence, movement, and behavior at selected sampling locations. At each site, the ARIS camera was mounted to a stationary structure and submerged, with the camera oriented to maximize coverage of the target sampling area. At each site, the camera positioning, angle, and range settings were adjusted based on site-specific conditions, including water depth, flow velocity, and channel morphology, to optimize image quality and minimize interference from the riverbed and other submerged features. Once positioned, the camera was operated continuously throughout the designated monitoring period, collecting acoustic imagery of fish moving through its field of view. Recorded footage was subsequently downloaded, organized by site and sampling date, and stored for post-processing and review to document fish abundance, estimated size, and behavior.
 
-Surveys generally occurred from 7:00 or 8:00 until 15:00.
+#### Water Quality 
+
+Hourly temperature and turbidity data were provided from a water quality sonde (HL4, OTT HydroMet, Loveland, CO, USA)
+installed at the HWY 20 Bridge in Meridian (39.145656°, -121.917365°) by NOAA Fisheries (Cyril Michel, pers. comm.). 
 
 #### ARIS Deployment
 
-- ARIS surveys were conducted using an ARIS XX ().
+Fish monitoring was conducted using a single ARIS 1800 (Sound Metrics, Bellevue, WA, USA) deployed from a custom shoreline-mounted support structure designed to maintain stable camera positioning throughout sampling events. The mounting system allowed fine-scale adjustment of camera orientation, which was standardized for a consistent viewing window during each event. All deployments used a field computer and ARIScope software (Sound Metrics, Bellevue, WA, USA) for real-time system operation, deployment verification, and data acquisition. 
+
+During the first sampling event, the monitoring location was selected preferentially to provide coverage near the downstream channel connection of the restored floodplain while minimizing acoustic shadowing from shoreline features, substrate irregularities, woody debris, and aquatic vegetation. Monitoring locations were marked by GPS and habitat features such as submerged aquatic vegetation and root wads were used to ensure repeatable deployments under varying flow conditions. Camera position and settings (e.g., pan, tilt, angle, and range) were optimized during initial deployment and remained consistent during all sampling events. 
+
+At Rancho Caleta, the ARIS was positioned near the water surface, angled slightly downward, and oriented facing upstream along the river left shoreline with a viewing range of 12.3 meters (Figure xx). As noted above, higher discharge during the second sampling event on April 13 resulted in an inability to access the original monitoring site, and monitoring was conducted approximately 60 meters downstream but with a similar orientation (@aris-rancho). Both deployments were designed to maximize the probability of detecting juvenile fish movement throughout the entire water column in the area of the downstream channel connection of the floodplain.
+
+
+```{r}
+#| label: fig-aris-rancho
+#| fig-cap: "ARIS monitoring at the Rancho Caleta Floodplain. Note that the camera is pointing in the upstream direction with the submerged tree in the field of view of the ARIS during the first sampling event. "
+#| fig-subcap:
+#| - "April 8 deployment"
+#| - "April 13 deployment"
+#| fig-alt: "Rancho Caleta ARIS deployment"
+#| layout-ncol: 2
+
+knitr::include_graphics(here::here("images/aris_rancho_caleta_1.jpg"))
+knitr::include_graphics(here::here("images/aris_rancho_caleta_2.jpg"))
+```
 
 ### Data Analysis
+
+#### ARIS Video Analysis
+
+Recorded ARIS footage was reviewed following completion of each sampling event using ARISFish software (Sound Metrics, Bellevue, WA, USA). Standardized video review procedures provided a repeatable framework for documenting fish presence, relative abundance, generalized behavior, and approximate size distribution within the acoustic field of view. A subsampling review approach was implemented to manage the large volume of recorded footage generated during each deployment and efficiently characterize fish activity patterns while maintaining consistent review effort among sampling periods. Two 10-minute intervals were reviewed from each recorded hour. For example, if a full hour recording was available, the first 10 minutes (minutes 0–10) and minutes 30–40 of each hour were reviewed. This subsampling approach provided temporal coverage across each deployment while balancing review effort and analytical feasibility. To standardize fish counts among sampling events, counts from each 10-minute subsample were averaged within each sampling hour and scaled up to estimate hourly fish passage. For calculating daily passage estimates, all hourly estimates were averaged together, and the resulting value was then multiplied by 24.
+
+Individual fish targets observed within the acoustic field of view were counted and classified by size using ARISFish measurement tools and relative target dimensions. Because accurate measurement of very small fish (< 50 mm) can be difficult, all fish were binned into 50-mm size classes (e.g., ≤ 50 mm, 51–100 mm, 101–150 mm, etc.). Fish were further categorized into two generalized size groups (≤150 mm and >150 mm) for analyses. These broader size groups were used to evaluate potential differences in movement patterns and habitat utilization between smaller fish (more likely to be juvenile salmonids) and larger fish.
+
+Behavioral observations and movement directions were assigned during footage review. Generalized behavior categories included directional movement, meandering, milling behavior, and schooling activity. These classifications were intended to provide qualitative descriptions of observed movement patterns within the monitored shoreline habitat and should not be interpreted as definitive behavioral states. In cases where multiple behaviors were observed simultaneously, reviewers documented all applicable categories associated with an individual detection event, thus behavioral counts are not matched with total fish counts. 
 
 ## Results
 
@@ -64,8 +102,7 @@ dates <- dates |> filter(site =="Rancho Caleta")
 
 #### Hydrologic Data (Flow)
 
-Flow values were obtained from DWR's CDEC and USGS's NWIS. 
-22,000 cfs target for floodplain inundation
+Flow values were obtained from DWR's CDEC and USGS's NWIS. 22,000 cfs target for floodplain inundation
 
 ```{r}
 #| label: fig-flow-data
@@ -73,7 +110,7 @@ Flow values were obtained from DWR's CDEC and USGS's NWIS.
 plot_wq(df = hourly_flow_colusa, param = flow_cfs, lab = "Flow (cfs)", threshold = fp_threshold)
 ```
 
-#### Can we do anything with flow/habitat? E.g. how much habitat is available 
+#### Can we do anything with flow/habitat? E.g. how much habitat is available
 
 #### Water Temperature
 
@@ -112,7 +149,7 @@ plot_hourly_fish_passage(df = aris_data, rows = 1)
 plot_daily_fish_passage(aris_data)
 ```
 
-Feather River report also included a table of this data and screw trap data for context, if we want that, to show whether more fish at different times. Could use Red Bluff trap data? 
+Feather River report also included a table of this data and screw trap data for context, if we want that, to show whether more fish at different times. Could use Red Bluff trap data?
 
 #### Size
 
@@ -134,7 +171,6 @@ Do I need to expand for total fish?
 plot_fish_behavior(df= aris_data)
 ```
 
-
 #### Shoreline Utilization (Occupancy)
 
 ```{r}
@@ -152,13 +188,11 @@ Also a plot of fish group size by time in view
 plot_occupancy_by_hour(df = aris_data)
 ```
 
-
-###  Potentially relate hydro/temp and daily passage data
+### Potentially relate hydro/temp and daily passage data
 
 ### Beach Seine
 
-We will not have this for the first report, right? 
-Could see if any relevant beach seine data available - not sure how far up Sac they go. 
+We will not have this for the first report, right? Could see if any relevant beach seine data available - not sure how far up Sac they go.
 
 ## Discussion
 
