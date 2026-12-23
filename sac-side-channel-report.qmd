@@ -1,6 +1,9 @@
 ---
 title: "Sacramento River Side Channel Restoration Monitoring Report"
-format: docx
+format: 
+  docx:
+    toc: true
+    reference-doc: centered-reference.docx
 editor: visual
 execute:
   echo: false
@@ -8,22 +11,27 @@ execute:
   warning: false 
 ---
 
+::: {custom-style="Title"}
 # Pre-Project Fish Monitoring Surveys
+:::
 
+::: {custom-style="Centered"}
 **Submitted to:** River Partners\
+**Master Services Agreement Number:** MSA-SUBC-1292/ **Task Order** 0020229-SUBC-1292.02/03/04/05\
 **Prepared by:** FlowWest and FISHBIO
+:::
+
+{{< pagebreak >}}
 
 ```{r}
-library(tidyverse)
-library(ggnewscale)
-library(readxl)
-library(janitor)
-library(viridis)
-library(here)
+
 source("functions.R")
 ```
 
 ## Executive Summary
+
+
+{{< pagebreak >}}
 
 ## Background
 
@@ -37,6 +45,15 @@ source("functions.R")
 
 Include photos and map here
 
+```{r}
+#| label: fig-map-sites
+#| fig-cap: "Map of Restoration Sites."
+#| fig-alt: "Map of restoration sites"
+#| out-width: "90%"
+#| fig-align: "center"
+
+knitr::include_graphics(here::here("images/sidechannel_map.png"))
+```
 
 #### Wilson's Landing
 
@@ -72,19 +89,32 @@ knitr::include_graphics(here::here("images/willow_bend.png"))
 
 ### Monitoring Surveys
 
-Surveys at Willow Bend occurred on April 9 (between 7:49–15:31), April 15 (between 7:33–15:30), and April 29, 2026 (between 7:56–15:30). To the extent possible, survey dates were timed to coincide with increases in discharge to increase the chances of observing the downstream migration of juvenile Chinook salmon. The monitoring site was originally intended to occur at the connection point with the existing side channel/backwater near the south end of the restored unit. However, lack of inundation and access challenges resulted in monitoring occurring along the river left side of the main channel near the middle of the restoration unit (@fig-willow; 39.345026°, -122.030205°). 
-
 Surveys at Wilson’s Landing occurred on May 1 (between 7:14–16:25), May 4 (between 7:34–15:30), and May 8 (between 7:48–15:30). The monitoring site was located within the existing side channel (Figure @fig-wilsons; 39.791420°, -122.031114°). As this site remained disconnected from the main river channel throughout the monitoring period, survey timing was based on other factors (i.e., crew availability) in addition to discharge patterns.
+
+Surveys at Willow Bend occurred on April 9 (between 7:49–15:31), April 15 (between 7:33–15:30), and April 29, 2026 (between 7:56–15:30). To the extent possible, survey dates were timed to coincide with increases in discharge to increase the chances of observing the downstream migration of juvenile Chinook salmon. The monitoring site was originally intended to occur at the connection point with the existing side channel/backwater near the south end of the restored unit. However, lack of inundation and access challenges resulted in monitoring occurring along the river left side of the main channel near the middle of the restoration unit (@fig-willow; 39.345026°, -122.030205°).
 
 Monitoring methods for both sites are described in detail in the Sacramento River Side Channel Salmon Monitoring Plans. Briefly, an Adaptive Resolution Imaging Sonar (ARIS) camera was used to monitor fish presence, movement, and behavior at selected sampling locations. At each site, the ARIS camera was mounted to a stationary structure and submerged, with the camera oriented to maximize coverage of the target sampling area. At each site, the camera positioning, angle, and range settings were adjusted based on site-specific conditions, including water depth, flow velocity, and channel morphology, to optimize image quality and minimize interference from the riverbed and other submerged features. Once positioned, the camera was operated continuously throughout the designated monitoring period, collecting acoustic imagery of fish moving through its field of view. Recorded footage was subsequently downloaded, organized by site and sampling date, and stored for post-processing and review to document fish abundance, estimated size, and behavior.
 
-#### Water Quality 
 
-Hourly temperature and turbidity data were provided from a water quality sonde (HL4, OTT HydroMet, Loveland, CO, USA) installed at the HWY 20 Bridge in Meridian (39.145656°, -121.917365°) by NOAA Fisheries (Cyril Michel, pers. comm.). 
+#### Water Quality
+
+Hourly temperature and turbidity data were provided from a water quality sonde (HL4, OTT HydroMet, Loveland, CO, USA) installed at the HWY 20 Bridge in Meridian (39.145656°, -121.917365°; Figure @fig-map-monitoring-sites) by NOAA Fisheries (Cyril Michel, pers. comm.).
+
+Flow data were downloaded from CDEC and Water Data for the Nation. Data from **Sacramento River at Hamilton City** (CDEC station HMC) were used to represent more upstream sites (Willow Bend) while data from **Sacramento River at Colusa** (USGS-11389500) were used to represent more downstream sites (Wilson's Landing) (Figure @fig-map-monitoring-sites). Data from April 1, 2026 to June 1, 2026 were downloaded, and hourly data (the first value of each hour) was used for visualizations.
+
+```{r}
+#| label: fig-map-monitoring-sites
+#| fig-cap: "Map of Monitoring Sites."
+#| fig-alt: "Map of monitoring sites"
+#| out-width: "90%"
+#| fig-align: "center"
+
+knitr::include_graphics(here::here("images/sidechannel_monitoring_map.png"))
+```
 
 #### ARIS Deployment
 
-Fish monitoring was conducted using a single ARIS 1800 (Sound Metrics, Bellevue, WA, USA) deployed from a custom shoreline-mounted support structure designed to maintain stable camera positioning throughout sampling events. The mounting system allowed fine-scale adjustment of camera orientation, which was standardized for a consistent viewing window during each event. All deployments used a field computer and ARIScope software (Sound Metrics, Bellevue, WA, USA) for real-time system operation, deployment verification, and data acquisition. 
+Fish monitoring was conducted using a single ARIS 1800 (Sound Metrics, Bellevue, WA, USA) deployed from a custom shoreline-mounted support structure designed to maintain stable camera positioning throughout sampling events. The mounting system allowed fine-scale adjustment of camera orientation, which was standardized for a consistent viewing window during each event. All deployments used a field computer and ARIScope software (Sound Metrics, Bellevue, WA, USA) for real-time system operation, deployment verification, and data acquisition.
 
 During the first sampling event, the monitoring location was selected preferentially to provide coverage of the future restored channel while minimizing acoustic shadowing from shoreline features, substrate irregularities, woody debris, and aquatic vegetation. Monitoring locations were marked by GPS and habitat features such as submerged aquatic vegetation and root wads were used to ensure repeatable deployments under varying flow conditions. Camera position and settings (e.g., pan, tilt, angle, and range) were optimized during initial deployment and remained consistent during all sampling events.
 
@@ -103,7 +133,6 @@ knitr::include_graphics(here::here("images/aris_willow_bend_1.jpg"))
 knitr::include_graphics(here::here("images/aris_willow_bend_2.jpg"))
 ```
 
-
 ```{r}
 #| label: fig-aris-wilsons
 #| fig-cap: "ARIS monitoring on May 4, 2026, in the Wilson’s Landing side channel. Note that the camera is oriented upstream toward the inlet to the side channel."
@@ -113,18 +142,17 @@ knitr::include_graphics(here::here("images/aris_willow_bend_2.jpg"))
 knitr::include_graphics(here::here("images/aris_wilsons_landing.jpg"))
 ```
 
-
 ### Data Analysis
 
 #### ARIS Video Analysis
 
 Recorded ARIS footage was reviewed following completion of each sampling event using ARISFish software (Sound Metrics, Bellevue, WA, USA). Standardized video review procedures provided a repeatable framework for documenting fish presence, relative abundance, generalized behavior, and approximate size distribution within the acoustic field of view. A subsampling review approach was implemented to manage the large volume of recorded footage generated during each deployment and efficiently characterize fish activity patterns while maintaining consistent review effort among sampling periods. Two 10-minute intervals were reviewed from each recorded hour. For example, if a full hour recording was available, the first 10 minutes (minutes 0–10) and minutes 30–40 of each hour were reviewed. This subsampling approach provided temporal coverage across each deployment while balancing review effort and analytical feasibility. To standardize fish counts among sampling events, counts from each 10-minute subsample were averaged within each sampling hour and scaled up to estimate hourly fish passage. For calculating daily passage estimates, all hourly estimates were averaged together, and the resulting value was then multiplied by 24.
 
-Individual fish targets observed within the acoustic field of view were counted and classified by size using ARISFish measurement tools and relative target dimensions. Because accurate measurement of very small fish (< 50mm) can be difficult, all fish were binned into 50-mm size classes (e.g., ≤ 50mm, 51–100 mm, 101–150 mm, etc.). Fish were further categorized into two generalized size groups (≤150 mm and >150 mm) for analyses. These broader size groups were used to evaluate potential differences in movement patterns and habitat utilization between smaller fish (more likely to be juvenile salmonids) and larger fish.
+Individual fish targets observed within the acoustic field of view were counted and classified by size using ARISFish measurement tools and relative target dimensions. Because accurate measurement of very small fish (\< 50mm) can be difficult, all fish were binned into 50-mm size classes (e.g., ≤ 50mm, 51–100 mm, 101–150 mm, etc.). Fish were further categorized into two generalized size groups (≤150 mm and \>150 mm) for analyses. These broader size groups were used to evaluate potential differences in movement patterns and habitat utilization between smaller fish (more likely to be juvenile salmonids) and larger fish.
 
-Behavioral observations and movement directions were assigned during footage review. Generalized behavior categories included directional movement, meandering, milling behavior, and schooling activity. These classifications were intended to provide qualitative descriptions of observed movement patterns within the monitored shoreline habitat and should not be interpreted as definitive behavioral states. In cases where multiple behaviors were observed simultaneously, reviewers documented all applicable categories associated with an individual detection event, thus behavioral counts are not matched with total fish counts. 
+Behavioral observations and movement directions were assigned during footage review. Generalized behavior categories included directional movement, meandering, milling behavior, and schooling activity. These classifications were intended to provide qualitative descriptions of observed movement patterns within the monitored shoreline habitat and should not be interpreted as definitive behavioral states. In cases where multiple behaviors were observed simultaneously, reviewers documented all applicable categories associated with an individual detection event, thus behavioral counts are not matched with total fish counts.
 
-#### ARIS 
+#### ARIS
 
 ## Results
 
