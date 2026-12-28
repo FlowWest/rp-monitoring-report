@@ -71,7 +71,7 @@ turbidity_threshold = 50
 plot_wq <- function(df, param, lab, threshold) {
   ggplot() + 
     geom_line(data = df, aes(x = datetime, y = {{param}}, color = location)) +
-    scale_color_manual(values = c("black", "gray50"))+
+    scale_color_manual(values = c("gray50", "black"))+
     new_scale_color() + 
     geom_segment(data = dates, aes(x = datetime, y = -Inf, xend = datetime, yend = {{param}}, color = site), linetype = "dashed", linewidth = 0.8) + 
     geom_point(data = dates, aes(x = datetime, y = {{param}}, color = site)) + 
@@ -80,7 +80,8 @@ plot_wq <- function(df, param, lab, threshold) {
     labs(y = lab)+
     theme_bw()+
     theme(legend.position = "top",
-          axis.title.x = element_blank())
+          axis.title.x = element_blank())+
+    guides(color = guide_legend(nrow = 2, byrow = TRUE))
 }
 
 ## Passage ----------------
@@ -99,7 +100,7 @@ plot_hourly_fish_passage <- function(df, rows) {
     geom_line(aes(hour, avg_hourly, color = fish_type)) + 
     facet_wrap(~site, nrow = rows)+
     scale_fill_manual(values = fish_palette) + 
-    labs(y = "Hourly Fish Passage")+
+    labs(y = "Hourly Fish Passage", color = "Fish size")+
     theme_bw() +
     theme(legend.position = "top")
 }
@@ -118,7 +119,7 @@ plot_daily_fish_passage <- function(df) {
     geom_col(aes(date,daily_count, fill = fish_type), position = position_dodge2()) + 
     facet_wrap(~site, nrow = 3)+
     scale_fill_manual(values = fish_palette) + 
-    labs(title = "ARIS Daily Passage Estimate", y = "Daily Fish Passage") + 
+    labs(title = "ARIS Daily Passage Estimate", y = "Daily Fish Passage", color = "Fish size") + 
     theme_bw() +
     theme(legend.position = "top",
           axis.title.x = element_blank())
@@ -179,7 +180,8 @@ plot_occupancy_by_size <- function(df) {
     geom_vline(xintercept = 3.5, linetype = "dashed", color = "magenta2")+
     facet_wrap(~site, nrow = 2, scales = "free_y") +
     labs(y = "Time in view (s)", x = "Size Group (mm)")+
-    theme_bw()
+    theme_bw()+
+    theme(axis.text.x = element_text(angle = 90))
 }
 
 plot_occupancy_by_hour <- function(df) {
