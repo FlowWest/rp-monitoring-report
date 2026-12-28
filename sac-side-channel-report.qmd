@@ -1,9 +1,10 @@
 ---
 title: "Sacramento River Side Channel Restoration Monitoring Report"
+bibliography: sac-channel-references.bib
 format: 
   docx:
-    toc: true
-    reference-doc: centered-reference.docx
+    toc: false
+    reference-doc: styles-reference.docx
 editor: visual
 execute:
   echo: false
@@ -11,13 +12,10 @@ execute:
   warning: false 
 ---
 
-::: {custom-style="Title"}
-# Pre-Project Fish Monitoring Surveys
-:::
-
 ::: {custom-style="Centered"}
 **Submitted to:** River Partners\
-**Master Services Agreement Number:** MSA-SUBC-1292/ **Task Order** 0020229-SUBC-1292.02/03/04/05\
+**Master Services Agreement Number:** MSA-SUBC-1292  
+**Task Order** 0020229-SUBC-1292.02/03/04/05\
 **Prepared by:** FlowWest and FISHBIO
 :::
 
@@ -28,6 +26,22 @@ execute:
 source("functions.R")
 ```
 
+::: {custom-style="TOC Heading"}
+Contents
+:::
+
+```{=openxml}
+<w:p>
+  <w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r>
+  <w:r><w:instrText xml:space="preserve"> TOC \o "1-3" \h \z \u </w:instrText></w:r>
+  <w:r><w:fldChar w:fldCharType="separate"/></w:r>
+  <w:r><w:t>Right-click and choose Update Field to build the table of contents.</w:t></w:r>
+  <w:r><w:fldChar w:fldCharType="end"/></w:r>
+</w:p>
+```
+
+{{< pagebreak >}}
+
 ## Executive Summary
 
 
@@ -35,15 +49,17 @@ source("functions.R")
 
 ## Background
 
-- Wilson Landing
-- Indian Fishery
-- Willow Bend
+This report describes pre-project monitoring conducted as part of the evaluation of the effectiveness of three Sacramento River side channel restoration projects at Indian Fishery, Wilson Landing, and Willow Bend. Each project is funded through the United States Bureau of Reclamation's (USBR) Sacramento River Salmonid Habitat Restoration Program, which aims to carry out the Central Valley Project Improvement Act (CVPIA) goals for the protection, restoration, and enhancement of fish and wildlife (@cvpia-site) by restoring juvenile salmonid rearing habitat along reaches of the Sacramento River with historically limited suitable habitat. 
+
+All three projects restore side channel connectivity by excavating new or disconnected channels to re-establish hydrologic linkages between the Sacramento River mainstem and adjacent off-channel habitats on properties owned or managed by the Cachil Dehe Band of Wintun Indians Tribe, California State Parks, and the California Department of Fish and Wildlife in Butte, Glenn, and Colusa Counties. Together, the projects will reconnect side channel and oxbow habitat, reduce fish stranding risk, and create frequently inundated rearing habitat for juvenile salmonids.
+
+For this report, data have been collected at Wilson Landing and Willow Bend only due to .... 
 
 ## Methods
 
 ### Sites
 
-Include photos and map here
+The restoration projects 
 
 ```{r}
 #| label: fig-map-sites
@@ -89,18 +105,18 @@ knitr::include_graphics(here::here("images/willow_bend.png"))
 
 ### Monitoring Surveys
 
-Surveys at Wilson’s Landing occurred on May 1 (between 7:14–16:25), May 4 (between 7:34–15:30), and May 8 (between 7:48–15:30). The monitoring site was located within the existing side channel (Figure @fig-wilsons; 39.791420°, -122.031114°). As this site remained disconnected from the main river channel throughout the monitoring period, survey timing was based on other factors (i.e., crew availability) in addition to discharge patterns.
+Surveys at Wilson’s Landing occurred on May 1 (between 7:14–16:25), May 4 (between 7:34–15:30), and May 8 (between 7:48–15:30). The monitoring site was located within the existing side channel (@fig-wilsons; 39.791420°, -122.031114°). As this site remained disconnected from the main river channel throughout the monitoring period, survey timing was based on other factors (i.e., crew availability) in addition to discharge patterns.
 
 Surveys at Willow Bend occurred on April 9 (between 7:49–15:31), April 15 (between 7:33–15:30), and April 29, 2026 (between 7:56–15:30). To the extent possible, survey dates were timed to coincide with increases in discharge to increase the chances of observing the downstream migration of juvenile Chinook salmon. The monitoring site was originally intended to occur at the connection point with the existing side channel/backwater near the south end of the restored unit. However, lack of inundation and access challenges resulted in monitoring occurring along the river left side of the main channel near the middle of the restoration unit (@fig-willow; 39.345026°, -122.030205°).
 
-Monitoring methods for both sites are described in detail in the Sacramento River Side Channel Salmon Monitoring Plans. Briefly, an Adaptive Resolution Imaging Sonar (ARIS) camera was used to monitor fish presence, movement, and behavior at selected sampling locations. At each site, the ARIS camera was mounted to a stationary structure and submerged, with the camera oriented to maximize coverage of the target sampling area. At each site, the camera positioning, angle, and range settings were adjusted based on site-specific conditions, including water depth, flow velocity, and channel morphology, to optimize image quality and minimize interference from the riverbed and other submerged features. Once positioned, the camera was operated continuously throughout the designated monitoring period, collecting acoustic imagery of fish moving through its field of view. Recorded footage was subsequently downloaded, organized by site and sampling date, and stored for post-processing and review to document fish abundance, estimated size, and behavior.
+Monitoring methods for both sites are described in detail in the Sacramento River Side Channel Restoration Monitoring Plan (@sac-channel-mon-plan). Briefly, an Adaptive Resolution Imaging Sonar (ARIS) camera was used to monitor fish presence, movement, and behavior at selected sampling locations. At each site, the ARIS camera was mounted to a stationary structure and submerged, with the camera oriented to maximize coverage of the target sampling area. At each site, the camera positioning, angle, and range settings were adjusted based on site-specific conditions, including water depth, flow velocity, and channel morphology, to optimize image quality and minimize interference from the riverbed and other submerged features. Once positioned, the camera was operated continuously throughout the designated monitoring period, collecting acoustic imagery of fish moving through its field of view. Recorded footage was subsequently downloaded, organized by site and sampling date, and stored for post-processing and review to document fish abundance, estimated size, and behavior.
 
 
 #### Water Quality
 
-Hourly temperature and turbidity data were provided from a water quality sonde (HL4, OTT HydroMet, Loveland, CO, USA) installed at the HWY 20 Bridge in Meridian (39.145656°, -121.917365°; Figure @fig-map-monitoring-sites) by NOAA Fisheries (Cyril Michel, pers. comm.).
+Hourly temperature and turbidity data were provided from a water quality sonde (HL4, OTT HydroMet, Loveland, CO, USA) installed at the HWY 20 Bridge in Meridian (39.145656°, -121.917365°; @fig-map-monitoring-sites) by NOAA Fisheries (Cyril Michel, pers. comm.).
 
-Flow data were downloaded from CDEC and Water Data for the Nation. Data from **Sacramento River at Hamilton City** (CDEC station HMC) were used to represent more upstream sites (Willow Bend) while data from **Sacramento River at Colusa** (USGS-11389500) were used to represent more downstream sites (Wilson's Landing) (Figure @fig-map-monitoring-sites). Data from April 1, 2026 to June 1, 2026 were downloaded, and hourly data (the first value of each hour) was used for visualizations.
+Flow data were downloaded from [Water Data for the Nation](https://waterdata.usgs.gov/) using the @dataRetrieval R packages. Data from **Sacramento River at Hamilton City** (CDEC station HMC) were used to represent more upstream sites (Willow Bend) while data from **Sacramento River at Colusa** (USGS-11389500) were used to represent more downstream sites (Wilson's Landing) (@fig-map-monitoring-sites). Data from April 1, 2026 to June 1, 2026 were downloaded, and hourly data (the first value of each hour) was used for visualizations.
 
 ```{r}
 #| label: fig-map-monitoring-sites
@@ -175,7 +191,7 @@ Flow values were obtained from DWR's CDEC and USGS's NWIS. Flows of 3,000 to 3,5
 plot_wq(df = hourly_flow, param = flow_cfs, lab = "Flow (cfs)", threshold = side_channel_threshold)
 ```
 
-#### Can we do anything with flow/habitat? E.g. how much habitat is available
+#### Flow-Habitat Curves
 
 #### Water Temperature
 
@@ -199,19 +215,19 @@ plot_wq(df = turb_temp_meridian, param = turbidity, lab = "Turbidity (which unit
 
 #### ARIS passage estimates
 
-Not sure why we care about the hourly counts
-
-```{r}
-#| label: fig-aris-hourly-counts
-#| fig-cap: "Average Hourly Passage in April (Willow Bend) and May (Wilsons Landing). Three days of sampling were conducted for each site."
-plot_hourly_fish_passage(df = aris_data, rows = 2)
-```
+Add flow behind passage
 
 ```{r}
 #| label: fig-aris-daily-passage
 #| fig-cap: "Average Daily Passage in April (Willow Bend) and May (Wilsons Landing). Three days of sampling were conducted for each site."
 # This plot will probably look like one Before and one After per site with standard deviation once we have "After" data. 
 plot_daily_fish_passage(aris_data)
+```
+
+```{r}
+#| label: fig-aris-hourly-counts
+#| fig-cap: "Average Hourly Passage in April (Willow Bend) and May (Wilsons Landing). Three days of sampling were conducted for each site."
+plot_hourly_fish_passage(df = aris_data, rows = 2)
 ```
 
 Feather River report also included a table of this data and screw trap data for context, if we want that, to show whether more fish at different times. Could use Red Bluff trap data?
@@ -243,8 +259,6 @@ plot_fish_behavior(df = aris_data)
 #| fig-cap: "Time spent in camera view by Size Groups. Time measured in seconds, and sizes grouped by 50mm intervals. Dashed line indicates reasonable juvenile Chinook Salmon individuals based on size."
 plot_occupancy_by_size(df = aris_data)
 ```
-
-Filter to salmonid sizes
 
 ```{r}
 #| label: fig-aris-fish-occupancy-time
