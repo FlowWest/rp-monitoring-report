@@ -12,7 +12,6 @@ This repository generates restoration efficacy monitoring reports for River Part
 - **`floodplain-references.bib`** lists citations for the floodplain report. These are linked in the yaml header of the .qmd file.
 - **`sac-channel-references.bib`** lists citations for the side channel report. These are linked in the yaml header of the .qmd file.
 
-
 ## Generating Report
 
 - To generate reports, click the "Render" button in the toolbar of the relevant `.qmd` file. Microsoft Word will open with the rendered file.
