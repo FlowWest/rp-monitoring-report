@@ -180,7 +180,7 @@ Add flow to daily passage
 
 ```{r}
 #| label: fig-aris-daily-passage
-#| fig-cap: "Average Daily Passage in April (Rancho Caleta). Three days of sampling were conducted for each site during pre-restoration sampling."
+#| fig-cap: "Average Daily Passage and standard error in April 2026 (Rancho Caleta). Three days of sampling were conducted for each site during pre-restoration sampling."
 
 plot_daily_fish_passage(aris_data)
 ```
@@ -193,25 +193,60 @@ plot_daily_fish_passage(aris_data)
 plot_hourly_fish_passage(df = aris_data, rows = 1)
 ```
 
-Feather River report also included a table of this data and screw trap data for context, if we want that, to show whether more fish at different times. Could use Red Bluff trap data?
+```{r}
+#| label: tbl-aris-rbdd-passage
+#| fig-cap: "Average passage for salmonid-sized fish at restoration sites and Red Bluff Diversion Dam in April 2026. Red Bluff Rotary Screw Trap (RST) totals include all runs of Chinook Salmon and were downloaded from SacPAS. Salmonid-sized fish are those that are <= 150mm."
+
+aris_hourly <- hourly_fish_passage(aris_data) |> 
+  filter(fish_type == "salmonid-sized") |> select(-fish_type)
+
+aris_daily <- hourly_fish_passage(aris_data) |> 
+  group_by(site, date, fish_type) |> 
+  reframe(mean_count = mean(hourly_count, na.rm = TRUE),
+          min_count = min(hourly_count, na.rm = TRUE),
+          max_count = max(hourly_count,na.rm = TRUE),
+          daily_count = mean_count * 24) |> 
+  mutate(week = week(date)) |> 
+  filter(fish_type == "salmonid-sized") |> select(-fish_type) |>
+  rename(daily_passage_aris = daily_count) |> 
+  mutate(mean_count = round(mean_count),
+         min_count = round(min_count),
+         daily_passage_aris = round(daily_passage_aris),
+         hourly_summary = paste0(mean_count, " (", min_count, "-", max_count, ")")) |> 
+  select(site, date, hourly_summary, daily_passage_aris)
+
+redbluff_chinook <- redbluff_data |> 
+  group_by(date) |> 
+  reframe(daily_passage_rbdd = sum(passage_estimate)) |> 
+  filter(date > as.Date("2026-01-01") & date < as.Date("2026-06-01"))
+passage_table <- left_join(aris_daily, redbluff_chinook, by = "date")
+
+passage_table <- flextable::flextable(passage_table) |> 
+  flextable::set_header_labels(
+    site = "Site",
+    date = "Date",
+    hourly_summary = "Hourly Passage \nMean (Min-Max) \n(ARIS)",
+    daily_passage_aris = "Daily Passage \n(ARIS)",
+    daily_passage_rbdd = "Daily Passage \n(Red Bluff RST)"
+  ) |> 
+  flextable::autofit()
+
+flextable::align(passage_table, align = "center", part = "all")
+```
 
 #### Size
 
-Do I need to expand for total fish?
-
 ```{r}
 #| label: fig-aris-size-distribution
-#| fig-cap: "Size Distribution of Fish"
+#| fig-cap: "Size distribution of fish observed in ARIS analysis. Salmonid-sized fish are those that are <= 150mm (marked with a dashed line). Counts represent fish observed in subsamples only."
 plot_fish_size(df = aris_data)
 ```
 
 #### Behavior
 
-Do I need to expand for total fish?
-
 ```{r fig.height = 6, fig.width = 8}
 #| label: fig-aris-fish-behavior
-#| fig-cap: "Fish Behavior Determined from ARIS"
+#| fig-cap: "Fish Behavior Determined from ARIS. Salmonid-sized fish are those that are <= 150mm."
 plot_fish_behavior(df= aris_data)
 ```
 
@@ -219,7 +254,7 @@ plot_fish_behavior(df= aris_data)
 
 ```{r}
 #| label: fig-aris-fish-occupancy-size
-#| fig-cap: "Time spent in camera view by Size Groups. Time measured in seconds, and sizes grouped by 50mm intervals. Dashed line indicates reasonable juvenile Chinook Salmon individuals based on size."
+#| fig-cap: "Time spent in camera view by size groups. Time measured in seconds, and sizes grouped by 50mm intervals. Dashed line indicates reasonable juvenile Chinook Salmon individuals based on size."
 plot_occupancy_by_size(df = aris_data)
 ```
 
