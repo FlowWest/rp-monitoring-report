@@ -8,6 +8,7 @@ library(readxl)
 library(janitor)
 library(viridis)
 library(here)
+library(flextable)
 
 # data sources----------------------------
 aris_data <- read_excel("data-raw/Sacramento River ARIS Data_shared.xlsx",skip = 1) |> clean_names() |> 
@@ -17,6 +18,8 @@ aris_data <- read_excel("data-raw/Sacramento River ARIS Data_shared.xlsx",skip =
 hourly_flow_colusa <- read_csv(here("data-raw", "hourly_flow_colusa.csv"))
 hourly_flow_HMC <- read_csv(here("data-raw", "hourly_discharge_HMC.csv"))
 hourly_flow <- bind_rows(hourly_flow_colusa, hourly_flow_HMC) 
+redbluff <- read_csv("data-raw/redbluffby_1798505504_530.csv") |> janitor::clean_names() |> filter(!is.na(brood_year))
+redbluff_data <- redbluff |> mutate(date = lubridate::ymd(date)) |> filter(species!="Steelhead")
 
 # temp_rdb <- read_csv(here("data-raw", "temp_rdb.csv"))
 # temp_wlk <- read_csv(here("data-raw", "temp_wlk.csv"))
@@ -52,12 +55,19 @@ dates <- aris_data |>
 
 
 # color palettes ------------------
-site_palette <- c("Willow Bend" = "#366b8f",
-                 "Wilsons Landing" = "#a2512f",
-                 "Rancho Caleta" = "#7a5f1e")
+site_palette <- c("Willow Bend" = "#091540",
+                 "Wilsons Landing" = "#0582CA",
+                 "Rancho Caleta" = "#a37774")
 
-fish_palette <- c("salmonid-sized" = "turquoise", 
+fish_palette <- c("salmonid-sized" = "turquoise",  
                   "larger fish" = "goldenrod")
+
+theme_plots <- theme(axis.text = element_text(size = 11),
+                     axis.title = element_text(size = 12),
+                     strip.text = element_text(size = 13),
+                     legend.text = element_text(size = 12),
+                     legend.title = element_text(size = 13),
+                     legend.position = "top")
 
 # thresholds --------------
 ## need to modify these
@@ -71,20 +81,53 @@ turbidity_threshold = 50
 plot_wq <- function(df, param, lab, threshold) {
   ggplot() + 
     geom_line(data = df, aes(x = datetime, y = {{param}}, color = location)) +
-    scale_color_manual(values = c("gray50", "black"))+
+    scale_color_manual(values = c("gray65", "gray5"))+
     new_scale_color() + 
-    geom_segment(data = dates, aes(x = datetime, y = -Inf, xend = datetime, yend = {{param}}, color = site), linetype = "dashed", linewidth = 0.8) + 
-    geom_point(data = dates, aes(x = datetime, y = {{param}}, color = site)) + 
+    geom_segment(data = dates, aes(x = datetime, y = -Inf, xend = datetime, yend = {{param}}, color = site), linetype = "dashed", linewidth = 1) + 
+    geom_point(data = dates, aes(x = datetime, y = {{param}}, color = site), size = 2) + 
     geom_hline(yintercept = threshold, linetype = "dotted", linewidth = 0.8, color = "steelblue4") + 
     scale_color_manual(values = site_palette) + 
     labs(y = lab)+
     theme_bw()+
-    theme(legend.position = "top",
-          axis.title.x = element_blank())+
+    theme_plots + 
+    theme(axis.title.x = element_blank())+
     guides(color = guide_legend(nrow = 2, byrow = TRUE))
 }
 
 ## Passage ----------------
+daily_fish_passage <- function(df) {
+   df |> group_by(site, date, hour, subsample_time_start, fish_type) |> 
+    reframe(subsample_total = sum(count)) |> 
+    group_by(site, date, hour, fish_type) |> 
+    reframe(avg_count = mean(subsample_total, na.rm = TRUE),
+            n = n()) |> 
+    mutate(hourly_count = avg_count / (n*10) * 60 )|> 
+    group_by(site, date, fish_type) |> 
+    reframe(daily_count = mean(hourly_count)*24) |> 
+    mutate(week = week(date))
+}
+
+plot_daily_fish_passage <- function(df) {
+  df |> 
+    group_by(site, date, hour, subsample_time_start, fish_type) |> 
+    reframe(subsample_total = sum(count)) |> 
+    group_by(site, date, hour, fish_type) |> 
+    reframe(avg_count = mean(subsample_total, na.rm = TRUE),
+            n = n()) |> 
+    mutate(hourly_count = avg_count / (n*10) * 60 )|> 
+    group_by(site, date, fish_type) |> 
+    reframe(daily_count = mean(hourly_count)*24) |> 
+    ggplot() +
+    geom_col(aes(date,daily_count, fill = fish_type), position = position_dodge2()) + 
+    facet_wrap(~site, nrow = 3)+
+    scale_fill_manual(values = fish_palette) + 
+    labs(title = "ARIS Daily Passage Estimate", y = "Daily Fish Passage", fill = "Fish size") + 
+    theme_bw() +
+    theme_plots + 
+    theme(axis.title.x = element_blank())
+}
+
+
 plot_hourly_fish_passage <- function(df, rows) {
   df |> 
     group_by(site, date, hour, subsample_time_start, fish_type) |> 
@@ -99,31 +142,12 @@ plot_hourly_fish_passage <- function(df, rows) {
     geom_point(aes(hour, avg_hourly, color = fish_type)) + 
     geom_line(aes(hour, avg_hourly, color = fish_type)) + 
     facet_wrap(~site, nrow = rows)+
-    scale_fill_manual(values = fish_palette) + 
-    labs(y = "Hourly Fish Passage", color = "Fish size")+
+    scale_color_manual(values = fish_palette) + 
+    labs(x = "Hour of day", y = "Hourly Fish Passage", color = "Fish size")+
     theme_bw() +
-    theme(legend.position = "top")
+    theme_plots
 }
 
-plot_daily_fish_passage <- function(df) {
-  df |> 
-    group_by(site, date, hour, subsample_time_start, fish_type) |> 
-    reframe(subsample_total = sum(count)) |> 
-    group_by(site, date, hour, fish_type) |> 
-    reframe(avg_count = mean(subsample_total, na.rm = TRUE),
-            n = n()) |> 
-    mutate(hourly_count = avg_count / (n*10) * 60 )|> 
-    group_by(site, date, fish_type) |> 
-    reframe(daily_count = mean(hourly_count)) |> 
-    ggplot() +
-    geom_col(aes(date,daily_count, fill = fish_type), position = position_dodge2()) + 
-    facet_wrap(~site, nrow = 3)+
-    scale_fill_manual(values = fish_palette) + 
-    labs(title = "ARIS Daily Passage Estimate", y = "Daily Fish Passage", color = "Fish size") + 
-    theme_bw() +
-    theme(legend.position = "top",
-          axis.title.x = element_blank())
-}
 
 ## Size -----------------
 plot_fish_size <- function(df){
@@ -131,13 +155,13 @@ plot_fish_size <- function(df){
     select(date, site, count, size) |> 
     uncount(weight = count)|> 
     ggplot() + 
-    geom_histogram(aes(size, fill = site), color = "black", binwidth = 50) +
+    geom_histogram(aes(size, fill = site), binwidth = 50 , color = "#f7fff6") +
     geom_vline(xintercept = 175, linetype = "dashed", linewidth = 1) + 
     facet_wrap(~site, nrow = 3, scales = "free_y")+
     scale_fill_manual(values = site_palette) +
     labs(title = "Size Distribution", y = "Count", x = "Length (mm)") + 
     theme_bw() +
-    theme(legend.position = "top")
+    theme_plots
 }
 
 ## Behavior ---------------
@@ -152,7 +176,7 @@ plot_fish_behavior <- function(df){
     ) |> 
     select(site, date, obs_time, size, fish_type, milling, schooling, directional, meandering) |> 
     pivot_longer(cols = milling:meandering, names_to = "behavior", values_to = "behavior_count") 
-    
+  
     behavior |> 
     group_by(date, site, fish_type) |> 
     mutate(n = n()) |> 
@@ -163,8 +187,10 @@ plot_fish_behavior <- function(df){
     ggplot() + 
     geom_col(aes(date, total_count, fill = behavior)) + 
     facet_grid(fish_type~site, scales = "free_y") +
+    labs(y = "Total Count") + 
     theme_bw()+
-    theme(legend.position = "top")+
+    theme_plots + 
+    theme(axis.title.x = element_blank())+
     scale_fill_viridis(discrete = TRUE)
 }
 
@@ -181,6 +207,7 @@ plot_occupancy_by_size <- function(df) {
     facet_wrap(~site, nrow = 2, scales = "free_y") +
     labs(y = "Time in view (s)", x = "Size Group (mm)")+
     theme_bw()+
+    theme_plots + 
     theme(axis.text.x = element_text(angle = 90))
 }
 
@@ -194,5 +221,6 @@ plot_occupancy_by_hour <- function(df) {
     geom_boxplot(aes(factor(hour), view_seconds)) + 
     facet_grid(fish_type~site, scales = "free_y") +
     labs(y = "Time in view (s)", x = "Hour of day")+
-    theme_bw()
+    theme_bw()+
+    theme_plots
 }
