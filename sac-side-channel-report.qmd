@@ -22,7 +22,6 @@ execute:
 {{< pagebreak >}}
 
 ```{r}
-
 source("functions.R")
 ```
 
@@ -77,7 +76,7 @@ Description of the site and brief summary of planned restoration
 
 ```{r}
 #| label: fig-wilsons
-#| fig-cap: "Location of ARIS monitoring at Wilson’s Landing Side Channel Restoration Site on May 1, 4, and 8, 2026."
+#| fig-cap: "Location of ARIS monitoring at Wilson Landing Side Channel Restoration Site on May 1, 4, and 8, 2026."
 #| fig-alt: "Wilson's Landing aerial view of restoration site"
 #| out-width: "90%"
 #| fig-align: "center"
@@ -116,7 +115,7 @@ Monitoring methods for both sites are described in detail in the Sacramento Rive
 
 Hourly temperature and turbidity data were provided from a water quality sonde (HL4, OTT HydroMet, Loveland, CO, USA) installed at the HWY 20 Bridge in Meridian (39.145656°, -121.917365°; @fig-map-monitoring-sites) by NOAA Fisheries (Cyril Michel, pers. comm.).
 
-Flow data were downloaded from [Water Data for the Nation](https://waterdata.usgs.gov/) using the @dataRetrieval R packages. Data from **Sacramento River at Hamilton City** (CDEC station HMC) were used to represent more upstream sites (Willow Bend) while data from **Sacramento River at Colusa** (USGS-11389500) were used to represent more downstream sites (Wilson's Landing) (@fig-map-monitoring-sites). Data from April 1, 2026 to June 1, 2026 were downloaded, and hourly data (the first value of each hour) was used for visualizations.
+Flow data were downloaded from [Water Data for the Nation](https://waterdata.usgs.gov/) using the *dataRetrieval* R package (@dataRetrieval). Data from Sacramento River at Hamilton City (CDEC station HMC) were used to represent more upstream sites (Willow Bend) while data from Sacramento River at Colusa (USGS-11389500) were used to represent more downstream sites (Wilson's Landing) (@fig-map-monitoring-sites). Data from April 1, 2026 to June 1, 2026 were downloaded, and hourly data (the first value of each hour) was used for visualizations.
 
 ```{r}
 #| label: fig-map-monitoring-sites
@@ -162,13 +161,17 @@ knitr::include_graphics(here::here("images/aris_wilsons_landing.jpg"))
 
 #### ARIS Video Analysis
 
-Recorded ARIS footage was reviewed following completion of each sampling event using ARISFish software (Sound Metrics, Bellevue, WA, USA). Standardized video review procedures provided a repeatable framework for documenting fish presence, relative abundance, generalized behavior, and approximate size distribution within the acoustic field of view. A subsampling review approach was implemented to manage the large volume of recorded footage generated during each deployment and efficiently characterize fish activity patterns while maintaining consistent review effort among sampling periods. Two 10-minute intervals were reviewed from each recorded hour. For example, if a full hour recording was available, the first 10 minutes (minutes 0–10) and minutes 30–40 of each hour were reviewed. This subsampling approach provided temporal coverage across each deployment while balancing review effort and analytical feasibility. To standardize fish counts among sampling events, counts from each 10-minute subsample were averaged within each sampling hour and scaled up to estimate hourly fish passage. For calculating daily passage estimates, all hourly estimates were averaged together, and the resulting value was then multiplied by 24.
+Recorded ARIS footage was reviewed following completion of each sampling event using ARISFish software (Sound Metrics, Bellevue, WA, USA). Standardized video review procedures provided a repeatable framework for documenting fish presence, relative abundance, generalized behavior, and approximate size distribution within the acoustic field of view. A subsampling review approach was implemented to manage the large volume of recorded footage generated during each deployment and efficiently characterize fish activity patterns while maintaining consistent review effort among sampling periods. Two 10-minute intervals were reviewed from each recorded hour. For example, if a full hour recording was available, the first 10 minutes (minutes 0–10) and minutes 30–40 of each hour were reviewed. This subsampling approach provided temporal coverage across each deployment while balancing review effort and analytical feasibility. 
 
-Individual fish targets observed within the acoustic field of view were counted and classified by size using ARISFish measurement tools and relative target dimensions. Because accurate measurement of very small fish (\< 50mm) can be difficult, all fish were binned into 50-mm size classes (e.g., ≤ 50mm, 51–100 mm, 101–150 mm, etc.). Fish were further categorized into two generalized size groups (≤150 mm and \>150 mm) for analyses. These broader size groups were used to evaluate potential differences in movement patterns and habitat utilization between smaller fish (more likely to be juvenile salmonids) and larger fish.
+Individual fish targets observed within the acoustic field of view were counted and classified by size using ARISFish measurement tools and relative target dimensions. Because accurate measurement of very small fish (\< 50mm) can be difficult, all fish were binned into 50-mm size classes (e.g., ≤ 50mm, 51–100 mm, 101–150 mm, etc.). 
 
 Behavioral observations and movement directions were assigned during footage review. Generalized behavior categories included directional movement, meandering, milling behavior, and schooling activity. These classifications were intended to provide qualitative descriptions of observed movement patterns within the monitored shoreline habitat and should not be interpreted as definitive behavioral states. In cases where multiple behaviors were observed simultaneously, reviewers documented all applicable categories associated with an individual detection event, thus behavioral counts are not matched with total fish counts.
 
-#### ARIS
+#### ARIS Data Analysis
+
+Because ARIS sampling does not distinguish to individual species, fish were categorized into two generalized size groups (≤150 mm and \>150 mm) for analyses. These broader size groups were used to evaluate potential differences in movement patterns and habitat utilization between smaller fish (more likely to be juvenile salmonids) and larger fish.
+
+To standardize fish counts among sampling events, counts from each 10-minute subsamples were averaged within each sampling hour and scaled up to estimate hourly fish passage. For calculating daily passage estimates, all hourly estimates were averaged by size group, and the resulting value was then multiplied by 24.
 
 ## Results
 
@@ -177,7 +180,6 @@ Behavioral observations and movement directions were assigned during footage rev
 ```{r echo = FALSE}
 aris_data <- aris_data |> filter(site!="Rancho Caleta")
 dates <- dates |> filter(site !="Rancho Caleta")
-
 ```
 
 #### Hydrologic Data (Flow)
@@ -186,7 +188,7 @@ Flow values were obtained from DWR's CDEC and USGS's NWIS. Flows of 3,000 to 3,5
 
 ```{r}
 #| label: fig-flow-data
-#| fig-cap: "Hourly Continuous Flow Data and 'Discrete' Flow Data associated with dates of sample. Hamilton City - HMC (upstream) and USGS 11389500 - COL (downstream)"
+#| fig-cap: "Hourly Continuous Flow Data and 'Discrete' Flow Data associated with dates of sample. Hamilton City - HMC (upstream) and USGS 11389500 - COL (downstream). Dashed lines and points indicate when ARIS sampling occurred."
 
 plot_wq(df = hourly_flow, param = flow_cfs, lab = "Flow (cfs)", threshold = side_channel_threshold)
 ```
@@ -197,7 +199,7 @@ plot_wq(df = hourly_flow, param = flow_cfs, lab = "Flow (cfs)", threshold = side
 
 ```{r}
 #| label: fig-temperature-data
-#| fig-cap: "Daily Water Temperature (C) Data Data and 'Discrete' Temperature Data associated with dates of sample. Red Bluff Diversion Dam - RDB (upstream) and Wilkins Slough - WLK (downstream)"
+#| fig-cap: "Daily Water Temperature (C) Data Data and 'Discrete' Temperature Data associated with dates of sample. Red Bluff Diversion Dam - RDB (upstream) and Wilkins Slough - WLK (downstream). Dashed lines and points indicate when ARIS sampling occurred."
 
 
 plot_wq(df = turb_temp_meridian, param = temp_c, lab = "Water Temperature (C)", threshold = temp_threshold)
@@ -207,7 +209,10 @@ plot_wq(df = turb_temp_meridian, param = temp_c, lab = "Water Temperature (C)", 
 
 ```{r}
 #| label: fig-turbidity-data
-#| fig-cap: "Daily Turbidity (NTU) Data and 'Discrete' Turbidity Data associated with dates of sample. Red Bluff Diversion Dam - RDB (upstream). Data were modified to be 12 minutes earlier due to line up with hourly time intervals"
+#| fig-cap: "Daily Turbidity (NTU) Data and 'Discrete' Turbidity Data associated with dates of sample. Red Bluff Diversion Dam - RDB (upstream). Data were modified to be 12 minutes earlier due to line up with hourly time intervals. Dashed lines and points indicate when ARIS sampling occurred."
+#| out-width: "90%"
+#| fig-align: "center"
+
 plot_wq(df = turb_temp_meridian, param = turbidity, lab = "Turbidity (which units?)", threshold = turbidity_threshold)
 ```
 
@@ -219,14 +224,39 @@ Add flow behind passage
 
 ```{r}
 #| label: fig-aris-daily-passage
-#| fig-cap: "Average Daily Passage in April (Willow Bend) and May (Wilsons Landing). Three days of sampling were conducted for each site."
+#| fig-cap: "Average Daily Passage in April (Willow Bend) and May (Wilson Landing). Three days of sampling were conducted for each site."
 # This plot will probably look like one Before and one After per site with standard deviation once we have "After" data. 
 plot_daily_fish_passage(aris_data)
 ```
 
 ```{r}
+#| label: tbl-aris-rbdd-passage
+#| fig-cap: "Average Daily Passage in April (Willow Bend) and May (Wilson Landing) and Daily Passage Estimate at Red Bluff Diversion Dam. Red Bluff totals include all runs of Chinook Salmon and were downloaded from SacPAS."
+aris_combined <- daily_fish_passage(aris_data) |> filter(fish_type == "salmonid-sized") |> select(-fish_type) |>
+  rename(daily_passage_aris = daily_count) |> 
+  mutate(daily_passage_aris = round(daily_passage_aris))
+chinook_combined <- redbluff_data |> 
+  group_by(date) |> 
+  reframe(daily_passage_rbdd = sum(passage_estimate)) |> 
+  filter(date > as.Date("2026-01-01") & date < as.Date("2026-06-01"))
+passage_table <- left_join(aris_combined, chinook_combined, by = "date") |> 
+  select(-week)
+
+flextable::flextable(passage_table) |> 
+  flextable::set_header_labels(
+    site = "Site",
+    date = "Date",
+    daily_passage_aris = "Daily Passage (ARIS)",
+    daily_passage_rbdd = "Daily Passage (Red Bluff)"
+  ) |> 
+  flextable::autofit()
+```
+
+
+
+```{r}
 #| label: fig-aris-hourly-counts
-#| fig-cap: "Average Hourly Passage in April (Willow Bend) and May (Wilsons Landing). Three days of sampling were conducted for each site."
+#| fig-cap: "Average Hourly Passage in April (Willow Bend) and May (Wilson Landing). Three days of sampling were conducted for each site."
 plot_hourly_fish_passage(df = aris_data, rows = 2)
 ```
 
@@ -234,21 +264,17 @@ Feather River report also included a table of this data and screw trap data for 
 
 #### Size
 
-Do I need to expand for total fish?
-
 ```{r}
 #| label: fig-aris-size-distribution
-#| fig-cap: "Size Distribution of Fish"
+#| fig-cap: "Size distribution of fish observed in ARIS analysis. Salmonid-sized fish are those that are <= 150mm (marked with a dashed line). Counts represent fish observed in subsamples only."
 plot_fish_size(df = aris_data)
 ```
 
 #### Behavior
 
-Do I need to expand for total fish?
-
-```{r fig.height = 6, fig.width = 8}
+```{r}
 #| label: fig-aris-fish-behavior
-#| fig-cap: "Fish Behavior Determined from ARIS. Salmonid-sized fish are those that are <= 150mm"
+#| fig-cap: "Fish Behavior Determined from ARIS. Salmonid-sized fish are those that are <= 150mm."
 plot_fish_behavior(df = aris_data)
 ```
 
@@ -256,7 +282,7 @@ plot_fish_behavior(df = aris_data)
 
 ```{r}
 #| label: fig-aris-fish-occupancy-size
-#| fig-cap: "Time spent in camera view by Size Groups. Time measured in seconds, and sizes grouped by 50mm intervals. Dashed line indicates reasonable juvenile Chinook Salmon individuals based on size."
+#| fig-cap: "Time spent in camera view by size groups. Time measured in seconds, and sizes grouped by 50mm intervals. Dashed line indicates reasonable juvenile Chinook Salmon individuals based on size."
 plot_occupancy_by_size(df = aris_data)
 ```
 
@@ -266,12 +292,28 @@ plot_occupancy_by_size(df = aris_data)
 plot_occupancy_by_hour(df = aris_data)
 ```
 
-### Potentially relate hydro/temp and daily passage data
-
 ## Discussion
 
-- hatchery release timing
+```{r}
+#| label: fig-aris-rbdd-passage
+#| fig-cap: "Average Daily Passage in April (Willow Bend) and May (Wilson Landing) with RBDD by run."
+daily_passage <- daily_fish_passage(aris_data) |> filter(fish_type == "salmonid-sized") |> select(-fish_type) |> 
+  rename(passage_estimate = daily_count)
+
+ggplot(redbluff_data |> filter(date > as.Date("2026-01-01") & date < as.Date("2026-06-01"))) + 
+  geom_line(aes(date, passage_estimate, color = run)) +
+  geom_point(data = daily_passage, aes(date, passage_estimate)) + 
+  scale_color_viridis(option = "turbo", discrete = TRUE) + 
+  theme_bw() +
+  theme_plots
+```
+
 - timing of monitoring
 - sizing of fish
+- note next sampling will include beach seine data, water quality data 
+
+Prepared following pre-construction surveys, summarizing data collection activities, preliminary results, and any recommended modifications to field protocols or the monitoring design. Report will include methods summaries and data interpretation, documenting baseline habitat conditions and fish use indices. This report will establish the quantitative reference conditions against which post-construction responses will be evaluated.
+
+{{< pagebreak >}}
 
 ## References
