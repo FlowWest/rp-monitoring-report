@@ -224,32 +224,50 @@ Add flow behind passage
 
 ```{r}
 #| label: fig-aris-daily-passage
-#| fig-cap: "Average Daily Passage in April (Willow Bend) and May (Wilson Landing). Three days of sampling were conducted for each site."
+#| fig-cap: "Average Daily Passage and standard error in April (Willow Bend) and May (Wilson Landing) 2026. Three days of sampling were conducted for each site. Daily estimates were averaged across hourly estimates (approximately 8am-3pm)."
 # This plot will probably look like one Before and one After per site with standard deviation once we have "After" data. 
 plot_daily_fish_passage(aris_data)
 ```
 
 ```{r}
 #| label: tbl-aris-rbdd-passage
-#| fig-cap: "Average Daily Passage in April (Willow Bend) and May (Wilson Landing) and Daily Passage Estimate at Red Bluff Diversion Dam. Red Bluff totals include all runs of Chinook Salmon and were downloaded from SacPAS."
-aris_combined <- daily_fish_passage(aris_data) |> filter(fish_type == "salmonid-sized") |> select(-fish_type) |>
+#| fig-cap: "Average Passage for salmonid-sized fish at restoration sites and Red Bluff Diversion Dam in April and May, 2026. Red Bluff Rotary Screw Trap (RST) totals include all runs of Chinook Salmon and were downloaded from SacPAS. Salmonid-sized fish are those that are <= 150mm."
+
+aris_hourly <- hourly_fish_passage(aris_data) |> 
+  filter(fish_type == "salmonid-sized") |> select(-fish_type)
+
+aris_daily <- hourly_fish_passage(aris_data) |> 
+  group_by(site, date, fish_type) |> 
+  reframe(mean_count = mean(hourly_count, na.rm = TRUE),
+          min_count = min(hourly_count, na.rm = TRUE),
+          max_count = max(hourly_count,na.rm = TRUE),
+          daily_count = mean_count * 24) |> 
+  mutate(week = week(date)) |> 
+  filter(fish_type == "salmonid-sized") |> select(-fish_type) |>
   rename(daily_passage_aris = daily_count) |> 
-  mutate(daily_passage_aris = round(daily_passage_aris))
-chinook_combined <- redbluff_data |> 
+  mutate(mean_count = round(mean_count),
+         min_count = round(min_count),
+         daily_passage_aris = round(daily_passage_aris),
+         hourly_summary = paste0(mean_count, " (", min_count, "-", max_count, ")")) |> 
+  select(site, date, hourly_summary, daily_passage_aris)
+
+redbluff_chinook <- redbluff_data |> 
   group_by(date) |> 
   reframe(daily_passage_rbdd = sum(passage_estimate)) |> 
   filter(date > as.Date("2026-01-01") & date < as.Date("2026-06-01"))
-passage_table <- left_join(aris_combined, chinook_combined, by = "date") |> 
-  select(-week)
+passage_table <- left_join(aris_daily, redbluff_chinook, by = "date")
 
-flextable::flextable(passage_table) |> 
+passage_table <- flextable::flextable(passage_table) |> 
   flextable::set_header_labels(
     site = "Site",
     date = "Date",
-    daily_passage_aris = "Daily Passage (ARIS)",
-    daily_passage_rbdd = "Daily Passage (Red Bluff)"
+    hourly_summary = "Hourly Passage \nMean (Min-Max) \n(ARIS)",
+    daily_passage_aris = "Daily Passage \n(ARIS)",
+    daily_passage_rbdd = "Daily Passage \n(Red Bluff RST)"
   ) |> 
   flextable::autofit()
+
+flextable::align(passage_table, align = "center", part = "all")
 ```
 
 
