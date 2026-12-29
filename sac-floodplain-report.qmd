@@ -102,7 +102,7 @@ knitr::include_graphics(here::here("images/floodplain_monitoring_map.png"))
 
 Hourly temperature and turbidity data were provided from a water quality sonde (HL4, OTT HydroMet, Loveland, CO, USA) installed at the HWY 20 Bridge in Meridian (39.145656°, -121.917365°; @fig-map-monitoring-sites) by NOAA Fisheries (Cyril Michel, pers. comm.).
 
-Flow data were downloaded from [Water Data for the Nation](https://waterdata.usgs.gov/) using the @dataRetrieval R packages. Data from **Sacramento River at Colusa** (USGS-11389500) was used to represent Rancho Caleta (@fig-map-monitoring-sites). Data from April 1, 2026 to June 1, 2026 were downloaded, and hourly data (the first value of each hour) was used for visualizations.
+Flow data were downloaded from [Water Data for the Nation](https://waterdata.usgs.gov/) using the *dataRetrieval* R package (@dataRetrieval). Data from Sacramento River at Colusa (USGS-11389500) was used to represent Rancho Caleta (@fig-map-monitoring-sites). Data from April 1, 2026 to June 1, 2026 were downloaded, and hourly data (the first value of each hour) was used for visualizations.
 
 #### ARIS Deployment
 
@@ -150,7 +150,7 @@ dates <- dates |> filter(site =="Rancho Caleta")
 
 ```{r}
 #| label: fig-flow-data
-#| fig-cap: "Hourly Continuous Flow Data and 'Discrete' Flow Data associated with dates of sample. Hamilton City - HMC (upstream) and USGS 11389500 - COL (downstream)"
+#| fig-cap: "Hourly Continuous Flow Data and 'Discrete' Flow Data associated with dates of sample. Hamilton City - HMC (upstream) and USGS 11389500 - COL (downstream). Dashed lines and points indicate when ARIS sampling occurred."
 plot_wq(df = hourly_flow_colusa, param = flow_cfs, lab = "Flow (cfs)", threshold = fp_threshold)
 ```
 
@@ -159,7 +159,7 @@ plot_wq(df = hourly_flow_colusa, param = flow_cfs, lab = "Flow (cfs)", threshold
 
 ```{r}
 #| label: fig-temperature-data
-#| fig-cap: "Daily Water Temperature (C) Data Data and 'Discrete' Temperature Data associated with dates of sample. Red Bluff Diversion Dam - RDB (upstream) and Wilkins Slough - WLK (downstream)"
+#| fig-cap: "Daily Water Temperature (C) Data Data and 'Discrete' Temperature Data associated with dates of sample. Red Bluff Diversion Dam - RDB (upstream) and Wilkins Slough - WLK (downstream). Dashed lines and points indicate when ARIS sampling occurred."
 
 plot_wq(df = turb_temp_meridian, param = temp_c, lab = "Water Temperature (C)", threshold = temp_threshold)
 ```
@@ -168,7 +168,7 @@ plot_wq(df = turb_temp_meridian, param = temp_c, lab = "Water Temperature (C)", 
 
 ```{r}
 #| label: fig-turbidity-data
-#| fig-cap: "Daily Turbidity (NTU) Data and 'Discrete' Turbidity Data associated with dates of sample. Red Bluff Diversion Dam - RDB (upstream)"
+#| fig-cap: "Daily Turbidity (NTU) Data and 'Discrete' Turbidity Data associated with dates of sample. Red Bluff Diversion Dam - RDB (upstream). Dashed lines and points indicate when ARIS sampling occurred."
 plot_wq(df = turb_temp_meridian, param = turbidity, lab = "Turbidity (which units?)", threshold = turbidity_threshold)
 ```
 
@@ -232,6 +232,8 @@ plot_occupancy_by_hour(df = aris_data)
 ```
 
 ## Discussion
+
+{{< pagebreak >}}
 
 ## References
 
