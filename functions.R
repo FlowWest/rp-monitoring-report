@@ -95,19 +95,18 @@ plot_wq <- function(df, param, lab, threshold) {
 }
 
 ## Passage ----------------
-daily_fish_passage <- function(df) {
+hourly_fish_passage <- function(df) {
    df |> group_by(site, date, hour, subsample_time_start, fish_type) |> 
     reframe(subsample_total = sum(count)) |> 
     group_by(site, date, hour, fish_type) |> 
     reframe(avg_count = mean(subsample_total, na.rm = TRUE),
             n = n()) |> 
-    mutate(hourly_count = avg_count / (n*10) * 60 )|> 
-    group_by(site, date, fish_type) |> 
-    reframe(daily_count = mean(hourly_count)*24) |> 
-    mutate(week = week(date))
+    mutate(hourly_count = avg_count / (n*10) * 60 )
 }
 
 plot_daily_fish_passage <- function(df) {
+  dodge = position_dodge(width = 2, preserve = "single")
+  
   df |> 
     group_by(site, date, hour, subsample_time_start, fish_type) |> 
     reframe(subsample_total = sum(count)) |> 
@@ -116,9 +115,13 @@ plot_daily_fish_passage <- function(df) {
             n = n()) |> 
     mutate(hourly_count = avg_count / (n*10) * 60 )|> 
     group_by(site, date, fish_type) |> 
-    reframe(daily_count = mean(hourly_count)*24) |> 
-    ggplot() +
-    geom_col(aes(date,daily_count, fill = fish_type), position = position_dodge2()) + 
+    reframe(daily_count = mean(hourly_count)*24, 
+            sd = sd(hourly_count)*24,
+            n = n(),
+            se = sd/sqrt(n)) |> 
+    ggplot(aes(x = date, fill = fish_type)) +
+    geom_col(aes(y=daily_count), position = dodge, width = 2) + 
+    geom_errorbar((aes(ymin = daily_count-se, ymax = daily_count+se)), position = dodge, width = 0.5) + 
     facet_wrap(~site, nrow = 3)+
     scale_fill_manual(values = fish_palette) + 
     labs(title = "ARIS Daily Passage Estimate", y = "Daily Fish Passage", fill = "Fish size") + 
@@ -126,7 +129,6 @@ plot_daily_fish_passage <- function(df) {
     theme_plots + 
     theme(axis.title.x = element_blank())
 }
-
 
 plot_hourly_fish_passage <- function(df, rows) {
   df |> 
@@ -147,7 +149,6 @@ plot_hourly_fish_passage <- function(df, rows) {
     theme_bw() +
     theme_plots
 }
-
 
 ## Size -----------------
 plot_fish_size <- function(df){
